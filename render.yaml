@@ -1,0 +1,19 @@
+# Place this file at your GitHub repository root along with app.py.
+# Free plan only. ONNX and browser resizing keep runtime memory smaller.
+services:
+  - type: web
+    name: object-detector-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: HOSTED
+        value: "1"
+      - key: INFERENCE_RUNTIME
+        value: onnx
+      - key: MAX_DECODE_PIXELS
+        value: "12000000"
+      - key: ALLOWED_ORIGINS
+        sync: false

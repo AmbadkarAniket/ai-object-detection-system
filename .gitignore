@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+weights/**/*.pt
+uploads/*
+results/*
+datasets/*
+!**/.gitkeep
+tests/assets/
+training/validated.yaml
+training/*_validated.yaml
+training/common_objects.yaml
+Ultralytics/
+.env
+.env.*
+*.zip

@@ -1,0 +1,9 @@
+# Paths are relative to this file. Replace class names with your actual labels.
+path: ../datasets/my_dataset
+train: train/images
+val: val/images
+test: test/images
+names:
+  0: cow
+  1: cat
+  2: dog
