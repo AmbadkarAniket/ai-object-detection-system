@@ -4,25 +4,6 @@ Upload a photo, detect real objects, view labelled boxes, and count people,
 animals and other objects. Built with Python, Flask, YOLO11 nano and plain
 HTML/CSS/JavaScript. No React, Node application or database is required.
 
-**Project status:** working locally and prepared for free hosting. Cloud URLs
-will be added after the first successful deployment.
-
-For online hosting with **Vercel frontend + Render backend**, follow
-[DEPLOYMENT.md](DEPLOYMENT.md). The standalone site is in `frontend/`; Render
-uses `Dockerfile`, `render.yaml` and the production Gunicorn configuration.
-
-The hosting configuration uses **free plans only**: Vercel's static frontend
-and Render's Free web service. The backend runs an ONNX export of the real
-YOLO11 nano model, without loading PyTorch. Training and the normal Windows
-app still use Ultralytics/PyTorch. Render Free sleeps when idle, so the first
-request can be slow. No paid resources are configured.
-
-The hosted interface accepts source photos up to **30 MB / 100 megapixels**
-and sends a resized copy (maximum 2560 px per side) to the server. This lets
-the free backend use a smaller decoding limit of 12 megapixels. The original
-preview stays on screen. Uploaded photos are processed and discarded, not
-stored in this repository. No API key or database is needed.
-
 **Everyday use:** double-click `Start Object Detector.bat`. It opens the app in
 your browser. Choose a photo and click **Analyze**. The standard model and confidence threshold are applied automatically.
 Detailed object names and categories are under **Show object details**.
@@ -228,11 +209,8 @@ development app on localhost; it is not a multi-user production deployment.
 | `detection.py` | Model caching, inference lock, approval checks, boxes and JSON |
 | `categorization.py` | Independent class-to-category mapping |
 | `setup_model.py` | Explicit one-time pretrained download |
-| `onnx_backend.py` | CPU-only inference for free cloud hosting |
-| `export_onnx.py` | Export pretrained weights for the free server |
-| `export_frontend.py` | Generate the standalone Vercel frontend |
-| `frontend/` | Static site and public backend URL configuration |
-| `Dockerfile`, `render.yaml` | Free Render deployment configuration |
+| `onnx_backend.py` | Optional CPU-only ONNX inference |
+| `export_onnx.py` | Export pretrained weights for the optional ONNX runtime |
 | `dataset.py` | Strict dataset validation and normalized YAML creation |
 | `train.py` | Transfer learning, CPU/GPU selection and checkpoints |
 | `evaluate.py` | Same-test-set comparison, metrics, plots and optional approval |
