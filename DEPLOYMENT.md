@@ -14,8 +14,8 @@ The project repository is:
 
 https://github.com/AmbadkarAniket/ai-object-detection-system
 
-It was created private. Sign in to the owning GitHub account to view it. Connect
-that same repository to Vercel and Render. Source images, personal uploads,
+The repository is public. Connect this repository to Vercel and Render.
+Source images, personal uploads,
 datasets, Python environments and training checkpoints are excluded. The
 pretrained ONNX export is included for free-server inference.
 
