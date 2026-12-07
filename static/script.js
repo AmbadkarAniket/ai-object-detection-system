@@ -32,7 +32,7 @@ function resetResults() {
   $('detections').replaceChildren();
   const row = $('detections').insertRow();
   const cell = row.insertCell();
-  cell.colSpan = 2; cell.className = 'table-empty';
+  cell.colSpan = 3; cell.className = 'table-empty';
   cell.textContent = 'Your detection results will appear here.';
   $('result-message').textContent = 'Upload an image to begin.';
 }
@@ -112,10 +112,10 @@ $('analyze').addEventListener('click', async () => {
     $('detections').replaceChildren();
     for (const detection of data.detections) {
       const row = $('detections').insertRow();
-      [detection.label, detection.category].forEach(value => row.insertCell().textContent = value);
+      [detection.label, detection.category, ({ matched: 'Models agree', reclassified: 'Label updated', uncertain: 'Uncertain', unavailable: 'Not available', not_applicable: 'Not applicable' })[detection.verification?.status] || 'Not available'].forEach(value => row.insertCell().textContent = value);
     }
     if (!data.total) {
-      const cell = $('detections').insertRow().insertCell(); cell.colSpan = 2;
+      const cell = $('detections').insertRow().insertCell(); cell.colSpan = 3;
       cell.className = 'table-empty'; cell.textContent = data.message;
     }
   } catch (err) { error(err.message); $('result-message').textContent = 'Analysis could not be completed.'; }

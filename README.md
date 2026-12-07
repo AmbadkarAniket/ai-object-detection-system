@@ -1,5 +1,22 @@
 # AI Object Detection System
 
+## Secondary animal and object check
+
+Run `python setup_verifier.py` once to download the official torchvision
+MobileNet V3 Small ImageNet-1K classifier weights (existing PyTorch/torchvision
+dependencies are used). The default PyTorch detector then checks object crops
+with this second model. It can refine confident animal labels, including tiger,
+which is absent from COCO's 80 detector classes. YOLO still supplies the boxes;
+this does not make it a detector for every ImageNet class.
+
+The details table shows model agreement, label updates or uncertainty. Animal
+disagreements without a strong alternative retain the detector's suggestion
+and are flagged uncertain. Object disagreements are flagged rather than forcibly renamed. People are not
+classified by this check. Missing verifier weights leave detection available
+with the check marked unavailable. The optional ONNX-only path retains its
+original detector-only behavior. Classifier checks are predictions, not proof
+that an object is correct; representative evaluation is still required.
+
 Upload a photo, detect real objects, view labelled boxes, and count people,
 animals and other objects. Built with Python, Flask, YOLO11 nano and plain
 HTML/CSS/JavaScript. No React, Node application or database is required.

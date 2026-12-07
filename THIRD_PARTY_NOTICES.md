@@ -1,5 +1,10 @@
 # Third-party components
 
+The optional secondary crop classifier uses official torchvision MobileNet V3
+Small ImageNet-1K pretrained weights, downloaded separately by
+`setup_verifier.py`. See the [torchvision model documentation](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html).
+This classifier supplies additional predictions, not guaranteed verification.
+
 The pretrained YOLO11 nano weights were downloaded from the official
 [Ultralytics assets release](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt).
 The committed `weights/pretrained/yolo11n.onnx` is an ONNX export of those

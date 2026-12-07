@@ -10,6 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 from categorization import categorize
+from verification import CropVerifier
 
 ROOT = Path(__file__).resolve().parent
 os.environ.setdefault('YOLO_CONFIG_DIR', str(ROOT / 'results/.ultralytics'))
@@ -48,6 +49,7 @@ class ModelManager:
         self.errors = {}
         self.active = 'pretrained'
         self.runtime = os.getenv('INFERENCE_RUNTIME', 'pytorch')
+        self.verifier = CropVerifier(enabled=self.runtime == 'pytorch')
 
     def model_path(self, selection):
         if selection == 'pretrained':
@@ -85,7 +87,8 @@ class ModelManager:
             return self.models[selection][1]
 
     def info(self):
-        return {'default': 'pretrained', 'active': self.active, 'runtime': self.runtime, 'models': {
+        return {'default': 'pretrained', 'active': self.active, 'runtime': self.runtime,
+                'verification_available': self.verifier.available(), 'models': {
             key: {'file': path.name, 'exists': path.is_file(), 'loaded': key in self.models,
                   'available': path.is_file() and (key == 'pretrained' or (self.runtime != 'onnx' and custom_approved())),
                   'error': self.errors.get(key)}
@@ -108,7 +111,14 @@ class ModelManager:
                     continue
                 coords = [round(float(v), 2) for v in box.xyxy[0].tolist()]
                 category = categorize(name)
-                detections.append({'label': name, 'confidence': score, 'category': category, 'box': coords})
+                verification = self.verifier.verify(image, coords, name, animal=category == 'Animal')
+                original_name = name
+                name = verification['label']
+                category = categorize(name)
+                label_score = verification.get('classifier_confidence', score) if verification['status'] == 'reclassified' else score
+                detections.append({'label': name, 'detector_label': original_name, 'confidence': label_score,
+                                   'detector_confidence': score,
+                                   'category': category, 'box': coords, 'verification': verification})
                 draw.rectangle(coords, outline=colors[category], width=3)
                 x, y = coords[:2]
                 text = name
@@ -122,4 +132,6 @@ class ModelManager:
                     'category_counts': {c: sum(d['category'] == c for d in detections)
                                         for c in colors},
                     'processed_image': 'data:image/jpeg;base64,' + base64.b64encode(output.getvalue()).decode(),
-                    'message': 'Analysis complete.' if detections else 'No recognizable objects detected.'}
+                    'message': ('Analysis complete. Some labels could not be independently confirmed.'
+                                if any(d['verification']['status'] in {'uncertain', 'unavailable'} for d in detections)
+                                else 'Analysis complete.') if detections else 'No recognizable objects detected.'}
