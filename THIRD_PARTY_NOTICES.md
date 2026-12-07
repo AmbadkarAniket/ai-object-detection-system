@@ -5,6 +5,12 @@ Small ImageNet-1K pretrained weights, downloaded separately by
 `setup_verifier.py`. See the [torchvision model documentation](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html).
 This classifier supplies additional predictions, not guaranteed verification.
 
+The optional cat/dog checker uses official torchvision EfficientNet V2 Small
+ImageNet-1K weights from
+https://download.pytorch.org/models/efficientnet_v2_s-dd5fe13b.pth.
+It is an additional pretrained classifier, not newly trained on uploaded photos.
+Both weights and underlying ImageNet data retain their upstream terms.
+
 The pretrained YOLO11 nano weights were downloaded from the official
 [Ultralytics assets release](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt).
 The committed `weights/pretrained/yolo11n.onnx` is an ONNX export of those

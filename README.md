@@ -33,6 +33,15 @@ coverage;** synthetic-view accuracy was **83.56%**. These measure classification
 on that dataset, not full-app detection accuracy. Install the base verifier
 weights with `python setup_verifier.py`, then restart the local app to use it.
 
+Cat/dog crops have an additional optional check using official pretrained
+EfficientNet V2 Small weights, also downloaded by `setup_verifier.py` (about
+83 MB). It compares a standard view with a padded view preserving the entire
+animal and its aspect ratio. Consistent but weak predictions remain tentative:
+boxes show `?` and object details show **Uncertain**. Counts include tentative
+labels; they are not confirmed counts. Strong agreement can update a label.
+Missing optional weights retain the existing crop-classification path. This
+adds CPU inference time without adding a dependency or using a paid service.
+
 Upload a photo, detect real objects, view labelled boxes, and count people,
 animals and other objects. Built with Python, Flask, YOLO11 nano and plain
 HTML/CSS/JavaScript. No React, Node application or database is required.

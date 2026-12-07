@@ -24,6 +24,15 @@ APPROVAL = ROOT / 'weights/custom/approval.json'
 CLASS_CONFIDENCE_FLOORS = {'tie': 0.75}
 
 
+def intersection_over_union(first, second):
+    left, top = max(first[0], second[0]), max(first[1], second[1])
+    right, bottom = min(first[2], second[2]), min(first[3], second[3])
+    intersection = max(0, right-left) * max(0, bottom-top)
+    area = ((first[2]-first[0]) * (first[3]-first[1])
+            + (second[2]-second[0]) * (second[3]-second[1]) - intersection)
+    return intersection / area if area > 0 else 0.
+
+
 def fingerprint(path):
     digest = hashlib.sha256()
     with Path(path).open('rb') as stream:
@@ -116,13 +125,21 @@ class ModelManager:
                 name = verification['label']
                 category = categorize(name, animal_names=self.verifier.animal_names
                                       if verification.get('source') == 'animals90' else ())
-                label_score = verification.get('classifier_confidence', score) if verification['status'] == 'reclassified' else score
+                # Class-aware detector NMS can leave both a cat and a dog box
+                # on the same animal. Refinement may give them the same name.
+                # Collapse only near-identical animal boxes after refinement.
+                if category == 'Animal' and any(
+                        previous['category'] == 'Animal' and previous['label'] == name
+                        and intersection_over_union(coords, previous['box']) >= .8
+                        for previous in detections):
+                    continue
+                label_score = verification.get('classifier_confidence', score) if name != original_name else score
                 detections.append({'label': name, 'detector_label': original_name, 'confidence': label_score,
                                    'detector_confidence': score,
                                    'category': category, 'box': coords, 'verification': verification})
                 draw.rectangle(coords, outline=colors[category], width=3)
                 x, y = coords[:2]
-                text = name
+                text = name + (' ?' if verification['status'] in {'uncertain', 'unavailable'} else '')
                 area = draw.textbbox((x, max(0, y - 16)), text)
                 draw.rectangle(area, fill=colors[category])
                 draw.text((x, max(0, y - 16)), text, fill='black')

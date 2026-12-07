@@ -41,6 +41,8 @@ class CropVerifier:
         self.error = None
         self.animal_head = None
         self.animal_names = []
+        from pet_verification import PetVerifier
+        self.pet_verifier = PetVerifier()
 
     def available(self):
         return self.enabled and WEIGHTS.is_file() and not self.error
@@ -84,6 +86,10 @@ class CropVerifier:
                 return result
             crop = image.crop((max(0, int(x1-w*.05)), max(0, int(y1-h*.05)),
                                min(image.width, int(x2+w*.05)), min(image.height, int(y2+h*.05))))
+            if animal and label in {'cat', 'dog'}:
+                pet_result = self.pet_verifier.verify(crop, label)
+                if pet_result is not None:
+                    return pet_result
             with torch.inference_mode():
                 tensor = self.transform(crop).unsqueeze(0)
                 features = self.model.avgpool(self.model.features(tensor)).flatten(1)
@@ -115,6 +121,10 @@ class CropVerifier:
                     # Keep strong classifier disagreement visible instead of
                     # silently overwriting an existing confident species.
                     if score >= .85 and proposed in self.animal_names and proposed != animal_name:
+                        return result
+                    if animal_name in {'cat', 'dog'} and (proposed != animal_name or score < .5):
+                        # A head sharing this backbone is not independent
+                        # confirmation of an ambiguous cat/dog prediction.
                         return result
                     result.update(status='matched' if animal_name == label else 'reclassified',
                                   label=animal_name, classifier_label=animal_name,

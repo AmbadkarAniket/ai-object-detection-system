@@ -1,5 +1,30 @@
 # Verification record
 
+## Four-pet regression
+
+The supplied screenshot contains two dogs and two cats. Previously YOLO labelled
+all four as dogs and the MobileNet head falsely marked one cat as matched.
+An optional official EfficientNet V2 Small checker now compares standard and
+aspect-preserving padded crops for cat/dog detections. Tentative changes stay
+`uncertain`; annotation boxes include `?`, and counts include tentative labels.
+The 90-class head no longer confirms an ambiguous pet label by itself.
+
+Both the lossless screenshot crop and a JPEG copy returned two dogs and two
+tentative cats. JPEG compression exposed overlapping detector cat/dog boxes on
+the same cat. After classification, animal boxes with the same final name and
+at least 0.8 IoU are collapsed before annotation and counting.
+
+The real regression runner can check a locally supplied photograph:
+
+```bat
+python tests/pet_regression.py --image path/to/photo.jpg --cats 2 --dogs 2
+```
+
+The screenshot and extracted crops are kept outside version control. This is a
+regression check, not a held-out accuracy benchmark for the new pet inference
+policy. The previous Animals-90 metrics still describe its classifier alone.
+
+
 ## Analyze button fix
 
 A later live browser check reproduced an old cached HTML page being served with
