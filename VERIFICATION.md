@@ -1,5 +1,29 @@
 # Verification record
 
+## Expanded mixed-animal regression
+
+The optional YOLO-World/CLIP component was checked on the locally supplied
+mixed-pet photograph through the real Flask API. It returned 11 animals:
+`dog: 4`, `cat: 2`, `rabbit: 1`, `ferret: 1`, `parrot: 1`, `budgerigar: 1`,
+`rodent: 1`. Rat/mouse ambiguity remains a broad rodent label. New labels stay
+uncertain. No expected counts or image coordinates are used by application
+inference; expectations belong only to the regression runner:
+
+```bat
+python tests/animal_regression.py --image path/to/photo.jpg --expect dog=4 cat=2 rabbit=1 ferret=1 parrot=1 budgerigar=1 rodent=1
+```
+
+The runner writes a JSON report and annotated preview under ignored `results/`.
+No uploaded photograph is bundled or used to train a model. This verifies one
+example, not general accuracy of the new combination. Default thresholds are
+inference heuristics, not a calibrated species-recognition guarantee.
+
+All 42 validation tests passed. Real API smoke cases, the earlier two-dog/two-cat
+image, tiger correction, held-out zebra and the ONNX path also passed. The running
+localhost server returned HTTP 200 with the same 11-animal counts and reported
+the expanded component available.
+
+
 ## Four-pet regression
 
 The supplied screenshot contains two dogs and two cats. Previously YOLO labelled

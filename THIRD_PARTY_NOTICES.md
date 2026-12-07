@@ -11,6 +11,15 @@ https://download.pytorch.org/models/efficientnet_v2_s-dd5fe13b.pth.
 It is an additional pretrained classifier, not newly trained on uploaded photos.
 Both weights and underlying ImageNet data retain their upstream terms.
 
+Expanded animal detection optionally uses official
+[YOLO-World small v2 weights](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s-worldv2.pt)
+and the OpenAI CLIP ViT-B/32 pretrained encoder through the
+[Ultralytics CLIP fork](https://github.com/ultralytics/CLIP), pinned to commit
+`7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40` for setup and crop inference.
+YOLO-World and that fork are covered by their upstream Ultralytics licensing.
+The original CLIP weights and training-data terms remain applicable. Model
+weights are downloaded separately and are not newly trained on user photos.
+
 The pretrained YOLO11 nano weights were downloaded from the official
 [Ultralytics assets release](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt).
 The committed `weights/pretrained/yolo11n.onnx` is an ONNX export of those

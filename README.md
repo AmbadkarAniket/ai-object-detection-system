@@ -42,6 +42,40 @@ labels; they are not confirmed counts. Strong agreement can update a label.
 Missing optional weights retain the existing crop-classification path. This
 adds CPU inference time without adding a dependency or using a paid service.
 
+## Optional expanded animal detection
+
+The PyTorch app can also use local YOLO-World box proposals with CLIP crop
+classification. Unlike the 90-class classifier alone, this can propose boxes
+for additional animals. Existing confirmed labels and people are preserved.
+New animal proposals must pass the crop check and remain marked `?`; scores are
+uncalibrated model predictions. Rat/mouse ambiguity is labelled **rodent**.
+Duplicate animal boxes are collapsed before drawing and counting.
+
+Prepare this optional component explicitly, with the existing environment active:
+
+```bat
+python -m pip install -r requirements-open-vocabulary.txt
+python setup_expanded_detector.py --activate
+python app.py
+```
+
+This downloads official pretrained YOLO-World small weights and the CLIP
+ViT-B/32 encoder, then saves a vocabulary of 166 names and crop-classification
+features. It does not train either model. Runtime files under `weights/expanded/`
+are about 380 MB; setup caches use additional space under `results/`. Large
+weights and user photographs are excluded from Git. Setup records hashes and
+runtime loads only local matching files. No download, tokenizer installation or
+paid API call happens during website inference. Missing files keep the original
+detector available; `/model-info` reports expanded-component availability/errors.
+The ONNX and approved custom-detector paths keep their original behavior.
+
+The supplied mixed-pet example returned 11 animals: four dogs, two cats, rabbit,
+ferret, parrot, budgerigar and rodent. This is a regression example, not an
+accuracy benchmark or a guarantee for other images. The Animals-90 accuracy
+above measures only that classifier, not this combined detection pipeline.
+The extra models increase CPU memory use and analysis time, especially on the
+first request.
+
 Upload a photo, detect real objects, view labelled boxes, and count people,
 animals and other objects. Built with Python, Flask, YOLO11 nano and plain
 HTML/CSS/JavaScript. No React, Node application or database is required.

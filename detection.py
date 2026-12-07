@@ -11,6 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 from categorization import categorize
 from verification import CropVerifier
+from expanded_detection import ExpandedAnimalDetector
 
 ROOT = Path(__file__).resolve().parent
 os.environ.setdefault('YOLO_CONFIG_DIR', str(ROOT / 'results/.ultralytics'))
@@ -59,6 +60,7 @@ class ModelManager:
         self.active = 'pretrained'
         self.runtime = os.getenv('INFERENCE_RUNTIME', 'pytorch')
         self.verifier = CropVerifier(enabled=self.runtime == 'pytorch')
+        self.expanded = ExpandedAnimalDetector(enabled=self.runtime == 'pytorch')
 
     def model_path(self, selection):
         if selection == 'pretrained':
@@ -97,7 +99,9 @@ class ModelManager:
 
     def info(self):
         return {'default': 'pretrained', 'active': self.active, 'runtime': self.runtime,
-                'verification_available': self.verifier.available(), 'models': {
+                'verification_available': self.verifier.available(),
+                'expanded_animals_available': self.expanded.available(),
+                'expanded_animals_error': self.expanded.error, 'models': {
             key: {'file': path.name, 'exists': path.is_file(), 'loaded': key in self.models,
                   'available': path.is_file() and (key == 'pretrained' or (self.runtime != 'onnx' and custom_approved())),
                   'error': self.errors.get(key)}
@@ -137,9 +141,19 @@ class ModelManager:
                 detections.append({'label': name, 'detector_label': original_name, 'confidence': label_score,
                                    'detector_confidence': score,
                                    'category': category, 'box': coords, 'verification': verification})
+            if selection == 'pretrained':
+                detections = self.expanded.augment(image, detections)
+            for detection in detections:
+                coords, category, name = detection['box'], detection['category'], detection['label']
+                verification = detection['verification']
                 draw.rectangle(coords, outline=colors[category], width=3)
+            for detection in detections:
+                coords, category, name = detection['box'], detection['category'], detection['label']
+                verification = detection['verification']
                 x, y = coords[:2]
                 text = name + (' ?' if verification['status'] in {'uncertain', 'unavailable'} else '')
+                width = draw.textbbox((0, 0), text)[2]
+                x = min(x, max(0, image.width-width-2))
                 area = draw.textbbox((x, max(0, y - 16)), text)
                 draw.rectangle(area, fill=colors[category])
                 draw.text((x, max(0, y - 16)), text, fill='black')
