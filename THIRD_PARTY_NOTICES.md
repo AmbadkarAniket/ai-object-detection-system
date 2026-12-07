@@ -22,3 +22,12 @@ and Pillow (HPND). Refer to their distributions for full notices.
 
 The optional COCO test images and datasets are not included in this repository.
 Their original image licenses remain applicable when downloaded separately.
+
+The optional Animals-90 training data was created by Sourav Banerjee and is
+available through the [animal-wildlife mirror](https://huggingface.co/datasets/lucabaggi/animal-wildlife)
+of the [original Kaggle dataset](https://www.kaggle.com/datasets/iamsouravbanerjee/animal-image-dataset-90-different-animals).
+Its original listing uses "Other (specified in description)" licensing and
+describes images sourced from Google Images. Do not infer a blanket public-domain
+license. This repository does not redistribute those images. Original image
+rights and dataset terms still apply. The optional trained classifier is a new
+linear head on the separately downloaded pretrained MobileNet features.

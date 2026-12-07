@@ -114,7 +114,8 @@ class ModelManager:
                 verification = self.verifier.verify(image, coords, name, animal=category == 'Animal')
                 original_name = name
                 name = verification['label']
-                category = categorize(name)
+                category = categorize(name, animal_names=self.verifier.animal_names
+                                      if verification.get('source') == 'animals90' else ())
                 label_score = verification.get('classifier_confidence', score) if verification['status'] == 'reclassified' else score
                 detections.append({'label': name, 'detector_label': original_name, 'confidence': label_score,
                                    'detector_confidence': score,

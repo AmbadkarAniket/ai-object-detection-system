@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 weights/**/*.pt
 weights/**/*.pth
+!weights/animals90/best.pt
 uploads/*
 results/*
 datasets/*

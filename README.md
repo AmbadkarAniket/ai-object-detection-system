@@ -17,6 +17,22 @@ with the check marked unavailable. The optional ONNX-only path retains its
 original detector-only behavior. Classifier checks are predictions, not proof
 that an object is correct; representative evaluation is still required.
 
+An optional 90-class animal-name head can be trained on the public Animals-90
+dataset, using the same frozen MobileNet backbone. The reproducible preparation,
+viewpoint augmentation, held-out evaluation and activation requirements are in
+[training/ANIMALS90.md](training/ANIMALS90.md). The loader accepts only an approved
+checkpoint matching both weight-file hashes; missing approval keeps the original
+ImageNet check available. Only confident animal crops use this head. The existing
+YOLO detector still determines which animals have boxes, so this does not locate
+all 90 classes or recognize every animal species. Computer `mouse` detections keep
+their object category unless an animal classifier actually supplies the label.
+
+The included approved head achieved **83.65% top-1 accuracy** on 1,046 held-out
+Animals-90 images. Accepted predictions were **92.10% correct** at **84.70%
+coverage;** synthetic-view accuracy was **83.56%**. These measure classification
+on that dataset, not full-app detection accuracy. Install the base verifier
+weights with `python setup_verifier.py`, then restart the local app to use it.
+
 Upload a photo, detect real objects, view labelled boxes, and count people,
 animals and other objects. Built with Python, Flask, YOLO11 nano and plain
 HTML/CSS/JavaScript. No React, Node application or database is required.
@@ -225,6 +241,8 @@ development app on localhost; it is not a multi-user production deployment.
 | `app.py` | Flask routes, upload validation, safe errors |
 | `detection.py` | Model caching, inference lock, approval checks, boxes and JSON |
 | `categorization.py` | Independent class-to-category mapping |
+| `verification.py`, `animal_classifier.py` | Crop classification and approved animal-name head |
+| `prepare_animals90.py`, `train_animals.py` | Public animal dataset preparation and classifier training |
 | `setup_model.py` | Explicit one-time pretrained download |
 | `onnx_backend.py` | Optional CPU-only ONNX inference |
 | `export_onnx.py` | Export pretrained weights for the optional ONNX runtime |

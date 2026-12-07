@@ -39,6 +39,8 @@ class CropVerifier:
         self.enabled = enabled
         self.model = None
         self.error = None
+        self.animal_head = None
+        self.animal_names = []
 
     def available(self):
         return self.enabled and WEIGHTS.is_file() and not self.error
@@ -60,6 +62,10 @@ class CropVerifier:
         self.aliases.update({name: 'dog' for name in self.names[151:269]})
         self.aliases.update({name: 'cat' for name in ['tabby', 'tiger cat', 'Persian cat', 'Siamese cat', 'Egyptian cat']})
         self.aliases.update({name: 'bird' for name in self.names[7:25] + self.names[80:101]})
+        from animal_classifier import load_approved
+        self.animal_head = load_approved(WEIGHTS)
+        if self.animal_head:
+            self.animal_names = self.animal_head['names']
 
     def verify(self, image, coordinates, label, animal=False):
         result = {'status': 'not_applicable', 'label': label, 'classifier_label': None}
@@ -79,7 +85,10 @@ class CropVerifier:
             crop = image.crop((max(0, int(x1-w*.05)), max(0, int(y1-h*.05)),
                                min(image.width, int(x2+w*.05)), min(image.height, int(y2+h*.05))))
             with torch.inference_mode():
-                probabilities = self.model(self.transform(crop).unsqueeze(0)).softmax(1)[0]
+                tensor = self.transform(crop).unsqueeze(0)
+                features = self.model.avgpool(self.model.features(tensor)).flatten(1)
+                projected = self.model.classifier[:2](features)
+                probabilities = self.model.classifier[3](projected).softmax(1)[0]
             index = int(probabilities.argmax())
             score = float(probabilities[index])
             raw = self.names[index]
@@ -94,7 +103,23 @@ class CropVerifier:
             score = groups.get(proposed, 0.0)
             result.update(status='uncertain', classifier_label=proposed or raw,
                           classifier_raw_label=raw, classifier_confidence=score,
-                          classifier_raw_confidence=float(probabilities[index]))
+                          classifier_raw_confidence=float(probabilities[index]), source='imagenet')
+            if animal and self.animal_head and (label in self.animal_names or label == 'bird'):
+                head = self.animal_head
+                with torch.inference_mode():
+                    values = head['model']((projected - head['mean']) / head['std'])
+                    values = (values / head['temperature']).softmax(1)[0]
+                best = int(values.argmax()); animal_score = float(values[best])
+                animal_name = head['names'][best]
+                if animal_score >= head['threshold']:
+                    # Keep strong classifier disagreement visible instead of
+                    # silently overwriting an existing confident species.
+                    if score >= .85 and proposed in self.animal_names and proposed != animal_name:
+                        return result
+                    result.update(status='matched' if animal_name == label else 'reclassified',
+                                  label=animal_name, classifier_label=animal_name,
+                                  classifier_confidence=animal_score, source='animals90')
+                    return result
             if proposed == label and score >= .5:
                 result['status'] = 'matched'
             elif animal and proposed in ANIMALS and score >= .75:

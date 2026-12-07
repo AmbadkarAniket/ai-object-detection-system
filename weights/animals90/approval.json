@@ -1,0 +1,255 @@
+{
+  "approved": true,
+  "source": "https://huggingface.co/datasets/lucabaggi/animal-wildlife",
+  "source_manifest_sha256": "96d40e924d712fdf2634e6dbc306abc68823bd20721bfda5a5f17d9de831d509",
+  "checkpoint_sha256": "fe762ccb9069426b86f3836b3cee28f5643cd704ca4a1967b70698c2179302bc",
+  "base_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+  "classes": [
+    "antelope",
+    "badger",
+    "bat",
+    "bear",
+    "bee",
+    "beetle",
+    "bison",
+    "boar",
+    "butterfly",
+    "cat",
+    "caterpillar",
+    "chimpanzee",
+    "cockroach",
+    "cow",
+    "coyote",
+    "crab",
+    "crow",
+    "deer",
+    "dog",
+    "dolphin",
+    "donkey",
+    "dragonfly",
+    "duck",
+    "eagle",
+    "elephant",
+    "flamingo",
+    "fly",
+    "fox",
+    "goat",
+    "goldfish",
+    "goose",
+    "gorilla",
+    "grasshopper",
+    "hamster",
+    "hare",
+    "hedgehog",
+    "hippopotamus",
+    "hornbill",
+    "horse",
+    "hummingbird",
+    "hyena",
+    "jellyfish",
+    "kangaroo",
+    "koala",
+    "ladybugs",
+    "leopard",
+    "lion",
+    "lizard",
+    "lobster",
+    "mosquito",
+    "moth",
+    "mouse",
+    "octopus",
+    "okapi",
+    "orangutan",
+    "otter",
+    "owl",
+    "ox",
+    "oyster",
+    "panda",
+    "parrot",
+    "pelecaniformes",
+    "penguin",
+    "pig",
+    "pigeon",
+    "porcupine",
+    "possum",
+    "raccoon",
+    "rat",
+    "reindeer",
+    "rhinoceros",
+    "sandpiper",
+    "seahorse",
+    "seal",
+    "shark",
+    "sheep",
+    "snake",
+    "sparrow",
+    "squid",
+    "squirrel",
+    "starfish",
+    "swan",
+    "tiger",
+    "turkey",
+    "turtle",
+    "whale",
+    "wolf",
+    "wombat",
+    "woodpecker",
+    "zebra"
+  ],
+  "split_counts": {
+    "train": 2807,
+    "val": 703,
+    "test": 1046
+  },
+  "epochs_completed": 17,
+  "augmentation": {
+    "training_views": 2,
+    "rotation_degrees": 15,
+    "perspective_distortion": 0.15,
+    "horizontal_flip": true
+  },
+  "best_validation_accuracy": 0.8435277342796326,
+  "test": {
+    "accuracy": 0.8365200757980347,
+    "macro_precision": 0.8521460890769958,
+    "macro_recall": 0.8371885418891907,
+    "macro_f1": 0.8375110030174255
+  },
+  "synthetic_view_test": {
+    "accuracy": 0.8355640769004822,
+    "macro_precision": 0.8534188270568848,
+    "macro_recall": 0.8358081579208374,
+    "macro_f1": 0.8355564475059509
+  },
+  "acceptance_threshold": 0.6,
+  "accepted_test_precision": 0.9209932088851929,
+  "accepted_test_coverage": 0.8470363020896912,
+  "policy": {
+    "min_accuracy": 0.65,
+    "min_macro_f1": 0.6,
+    "min_accepted_precision": 0.85,
+    "min_coverage": 0.15,
+    "min_synthetic_view_accuracy": 0.5
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "accuracy": 0.8278805017471313,
+      "macro_precision": 0.8404034972190857,
+      "macro_recall": 0.8267195820808411,
+      "macro_f1": 0.8248429298400879
+    },
+    {
+      "epoch": 2,
+      "accuracy": 0.8435277342796326,
+      "macro_precision": 0.8590453267097473,
+      "macro_recall": 0.8433862328529358,
+      "macro_f1": 0.8433197140693665
+    },
+    {
+      "epoch": 3,
+      "accuracy": 0.8421052694320679,
+      "macro_precision": 0.8611922264099121,
+      "macro_recall": 0.8419974446296692,
+      "macro_f1": 0.8437020182609558
+    },
+    {
+      "epoch": 4,
+      "accuracy": 0.8236131072044373,
+      "macro_precision": 0.8429124355316162,
+      "macro_recall": 0.8227954506874084,
+      "macro_f1": 0.824636697769165
+    },
+    {
+      "epoch": 5,
+      "accuracy": 0.825035572052002,
+      "macro_precision": 0.8434670567512512,
+      "macro_recall": 0.8244268894195557,
+      "macro_f1": 0.826576828956604
+    },
+    {
+      "epoch": 6,
+      "accuracy": 0.8179231882095337,
+      "macro_precision": 0.8373005390167236,
+      "macro_recall": 0.8182981014251709,
+      "macro_f1": 0.820142388343811
+    },
+    {
+      "epoch": 7,
+      "accuracy": 0.8207681179046631,
+      "macro_precision": 0.8371809124946594,
+      "macro_recall": 0.8205687403678894,
+      "macro_f1": 0.821014940738678
+    },
+    {
+      "epoch": 8,
+      "accuracy": 0.8207681179046631,
+      "macro_precision": 0.8357532024383545,
+      "macro_recall": 0.8204144835472107,
+      "macro_f1": 0.820816695690155
+    },
+    {
+      "epoch": 9,
+      "accuracy": 0.8136557340621948,
+      "macro_precision": 0.8316850662231445,
+      "macro_recall": 0.8138227462768555,
+      "macro_f1": 0.8146160840988159
+    },
+    {
+      "epoch": 10,
+      "accuracy": 0.8193456530570984,
+      "macro_precision": 0.8338356018066406,
+      "macro_recall": 0.8188271522521973,
+      "macro_f1": 0.8200507164001465
+    },
+    {
+      "epoch": 11,
+      "accuracy": 0.8207681179046631,
+      "macro_precision": 0.8382619023323059,
+      "macro_recall": 0.8204144835472107,
+      "macro_f1": 0.8219277262687683
+    },
+    {
+      "epoch": 12,
+      "accuracy": 0.816500723361969,
+      "macro_precision": 0.8309323787689209,
+      "macro_recall": 0.8158509731292725,
+      "macro_f1": 0.8172264695167542
+    },
+    {
+      "epoch": 13,
+      "accuracy": 0.8122332692146301,
+      "macro_precision": 0.830259382724762,
+      "macro_recall": 0.8116843104362488,
+      "macro_f1": 0.8126969933509827
+    },
+    {
+      "epoch": 14,
+      "accuracy": 0.807965874671936,
+      "macro_precision": 0.8243377804756165,
+      "macro_recall": 0.8074294924736023,
+      "macro_f1": 0.8093908429145813
+    },
+    {
+      "epoch": 15,
+      "accuracy": 0.8122332692146301,
+      "macro_precision": 0.8287180662155151,
+      "macro_recall": 0.8116402626037598,
+      "macro_f1": 0.81334388256073
+    },
+    {
+      "epoch": 16,
+      "accuracy": 0.8150782585144043,
+      "macro_precision": 0.8307748436927795,
+      "macro_recall": 0.8146163821220398,
+      "macro_f1": 0.8159460425376892
+    },
+    {
+      "epoch": 17,
+      "accuracy": 0.8065434098243713,
+      "macro_precision": 0.8226679563522339,
+      "macro_recall": 0.8060846924781799,
+      "macro_f1": 0.8073445558547974
+    }
+  ]
+}
